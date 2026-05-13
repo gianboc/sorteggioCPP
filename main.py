@@ -10,7 +10,7 @@ print("Data:", date)
 
 with open('giudici.csv', 'r') as f:
     lines = f.readlines()
-    if lines == 0:
+    if len(lines) == 0:
         oldJudges = []
     else:
         oldJudges = lines[-1].strip().split(',')[1:]
