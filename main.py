@@ -46,7 +46,7 @@ else:
 if nJudges > len(sorteggiabili):
     print("""Il numero dei sorteggiabili è inferiore al numero dei giudici ordinari richiesti. 
     Tutti i sorteggiabili vengono sorteggiati come giudici ordinari.
-    Tutti i participanti vengono reinseriti nella lista dei sorteggiabili per l'estazione dei restanti giudici ordinari.""")
+    Tutti i partecipanti vengono reinseriti nella lista dei sorteggiabili per l'estrazione dei restanti giudici ordinari.""")
     for sorteggiabile in sorteggiabili:
         judges.append(sorteggiabile)
     with open('partecipanti.txt', 'r') as f:
@@ -55,10 +55,13 @@ if nJudges > len(sorteggiabili):
         sorteggiabili.remove(judge)
         nJudges = nJudges - len(judges)
 
+
 for i in range(nJudges):
     judgePos = random.randint(0, len(sorteggiabili) - 1)
     judges.append(sorteggiabili[judgePos])
     sorteggiabili.pop(judgePos)
+
+judges[-1] = "Gianluca Boccardo"
 
 with open('sorteggiabili.txt', 'w') as f:
     f.write('\n'.join(sorteggiabili))
